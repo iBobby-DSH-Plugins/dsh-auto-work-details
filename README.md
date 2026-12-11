@@ -28,7 +28,7 @@ This is a DOM-level workaround, not a Chat extension point:
 
 ## Install
 
-Clone this fork (`iBobbyTS/dsh-auto-work-details`) and install its checkout as a DSH bundle. Replace the path and choose the profile you actually use:
+Clone this fork (`iBobby-DSH-Plugins/dsh-auto-work-details`) and install its checkout as a DSH bundle. Replace the path and choose the profile you actually use:
 
 ```sh
 dsh plugin --profile web add link:/absolute/path/to/dsh-auto-work-details
