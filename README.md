@@ -4,7 +4,7 @@ A small browser-side DSH plugin that expands a running work-detail group at the 
 
 ## Compatibility
 
-Verified: DSH 0.2.2-rc.2 (source review, automated checks, and isolated Web checks). In Standard display, a real tool run opened its work group while running and folded it after completion. Desktop testing has not been completed.
+Verified with DSH 0.3.0-rc.1 through source review and automated checks. Desktop testing is pending.
 
 ## Behaviour
 
