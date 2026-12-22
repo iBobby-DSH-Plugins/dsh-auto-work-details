@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Auto Work Details",
+    "title": "Auto-Expand Steps",
     "description": "Expands a running work-detail group at the standard height and folds that group when its segment finishes."
   }
 }
