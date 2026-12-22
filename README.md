@@ -43,3 +43,7 @@ For Desktop, use its bundled CLI with `--profile desktop`, after launching Deskt
 ```sh
 node --test test/*.test.mjs
 ```
+
+## License
+
+This repository's original code and documentation are licensed under [MITNC-1.0](LICENSE).
