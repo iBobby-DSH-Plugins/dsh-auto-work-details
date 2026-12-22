@@ -1,49 +1,25 @@
-# DSH Auto Work Details
+# 步骤自动展开
 
-A small browser-side DSH plugin that expands a running work-detail group at the standard height and folds that group when its segment finishes.
+简体中文 · [English](https://github.com/iBobby-DSH-Plugins/dsh-auto-work-details/blob/main/README.en.md)
 
-## Compatibility
+自动展开正在执行的工作步骤，结束时收起，方便跟踪实时进度。
 
-Verified with DSH 0.3.0-rc.4 through source review and automated checks. Desktop testing is pending.
+已验证 DSH 0.3.0-rc.4 的源码、自动化检查及隔离 Web 加载，尚未在该版 Desktop 实测。
 
-## Behaviour
+## 安装与使用
 
-- Always on while the bundle is enabled; the plugin has no Settings entry.
-- Each composer observes only its own Conversation, including an embedded child chat. Switching its session or unmounting it disposes that observer.
-- While a process group is running (`[data-shimmer]` is present on its header), a collapsed group is opened once through the native header click. That path uses Chat's own `initialize('bottom')` and follow logic, so the standard height cap and bottom-following are preserved.
-- When the group stops running, the group is closed once through the same native control.
-- Manual toggles during the same running segment are not fought: the observer reacts only to the transition into and out of the running phase.
-- The synthetic click suppresses the header's `focus()` call, so opening a group does not steal the caret from the composer.
+在 DSH Desktop 的「插件 → 添加插件 → Git 仓库」中粘贴以下地址，安装后完全退出并重新打开 DSH。
 
-Earlier versions exposed a switch that stored `dsh-auto-work-details.enabled` in `localStorage`; the plugin now removes that leftover key when it loads.
-
-## Limits
-
-This is a DOM-level workaround, not a Chat extension point:
-
-- It depends on Conversation's `[data-conversation-content]` / `[data-conversation-session]` scope and Chat's `[data-step-process]`, `[data-chat-group-key]`, `[data-shimmer]`, and `aria-expanded` markers. An unresolved or mismatched Conversation is left alone.
-- It only works in modes that render a process-group header (Standard and Compact); Detailed and Verbose have no running group header to toggle.
-- An auto-close is skipped when Chat's focus protection decides the group must stay visible, or when a whole-Turn fold is already animating that group.
-- A future Chat update can change these markers without notice.
-
-## Install
-
-Clone this fork (`iBobby-DSH-Plugins/dsh-auto-work-details`) and install its checkout as a DSH bundle. Replace the path and choose the profile you actually use:
-
-```sh
-dsh plugin --profile web add link:/absolute/path/to/dsh-auto-work-details
+```text
+https://github.com/iBobby-DSH-Plugins/dsh-auto-work-details.git
 ```
 
-For Desktop, use its bundled CLI with `--profile desktop`, after launching Desktop once and quitting it. Restart the target Host and refresh its client after installing.
+选择「标准」或「紧凑」工作步骤展示，发送一条需要调用工具的消息。无需额外设置。
 
-`dsh plugin ... add` links the package and also records `@local/dsh-auto-work-details` in the profile's `dsh.profile.bundles`; installing through the Plugin Manager performs the same steps.
+例如，读取文件时展开过程组，读取结束后自动收起。执行中手动折叠，同一段不会反复打开。
 
-## Verify
+详细和完整展示没有可切换的过程组标题。原生焦点保护或收起动画可能阻止自动折叠。
 
-```sh
-node --test test/*.test.mjs
-```
+## 来源与许可
 
-## License
-
-This repository's original code and documentation are licensed under [MITNC-1.0](LICENSE).
+iBobby 的原创代码和文档采用 [MITNC-1.0](LICENSE)。
